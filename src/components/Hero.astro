@@ -1,0 +1,165 @@
+<section class="container hero" id="top">
+  <div class="hero-text">
+    <div class="badges">
+      <span class="badge badge-ok"><span class="dot"></span>Disponible dès maintenant</span>
+      <span class="badge">Cheseaux-sur-Lausanne, Suisse</span>
+    </div>
+    <h1>Bioinformatique,<br />systèmes et <span class="accent">curiosité</span>.</h1>
+    <p class="lead">
+      Je suis Théo, diplômé du Master en bioinformatique de l'Université de Genève. Je construis des
+      pipelines sur cluster HPC, j'évalue des protéines conçues par IA et j'aime rendre la science
+      claire pour les autres.
+    </p>
+    <div class="ctas">
+      <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+      <a href="/cv-theo-syrvet.pdf" class="btn">Télécharger le CV</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <svg class="molecule" viewBox="0 0 420 300" aria-hidden="true">
+      <g stroke="#2E4650" stroke-width="2" fill="none">
+        <path d="M40 220 L110 160 L180 190 L240 110 L310 140 L370 70" />
+        <path d="M110 160 L130 80 L240 110" />
+        <path d="M180 190 L220 260 L310 140" />
+      </g>
+      <g fill="#2E4650">
+        <circle cx="40" cy="220" r="7" /><circle cx="110" cy="160" r="10" />
+        <circle cx="130" cy="80" r="6" /><circle cx="180" cy="190" r="8" />
+        <circle cx="220" cy="260" r="6" /><circle cx="310" cy="140" r="9" />
+      </g>
+      <circle class="pulse" cx="240" cy="110" r="12" fill="var(--accent)" />
+      <circle class="pulse delay" cx="370" cy="70" r="8" fill="var(--accent)" />
+    </svg>
+
+    <div class="terminal" id="terminal">
+      <div class="term-bar">
+        <span></span><span></span><span></span>
+        <em>theo@portfolio ~</em>
+      </div>
+      <div class="term-body" id="term-body" aria-live="polite">
+        <div><b>$</b> whoami</div>
+        <div class="out">théo syrvet, bioinformaticien</div>
+        <div><b>$</b> ls projets/</div>
+        <div class="out ok">pace-benchmark  beecoach  chatbot-trilingue<br />data-quest  binder-select  shell-c</div>
+        <div class="hint">Tape <b>help</b> pour voir les commandes.</div>
+      </div>
+      <form class="term-input" id="term-form" autocomplete="off">
+        <label for="term-cmd"><b>$</b></label>
+        <input id="term-cmd" type="text" spellcheck="false" aria-label="Commande du terminal" />
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const body = document.getElementById('term-body')!;
+  const form = document.getElementById('term-form') as HTMLFormElement;
+  const input = document.getElementById('term-cmd') as HTMLInputElement;
+
+  const commands: Record<string, string | (() => string)> = {
+    help: 'commandes : whoami, ls, projets, competences, contact, cv, clear',
+    whoami: 'théo syrvet, MSc en bioinformatique (UNIGE), basé près de Lausanne',
+    ls: 'projets/  cv.pdf  contact.txt',
+    'ls projets': 'pace-benchmark  binder-select  beecoach  chatbot-trilingue  data-quest  shell-c  serveur-tcp',
+    'ls projets/': 'pace-benchmark  binder-select  beecoach  chatbot-trilingue  data-quest  shell-c  serveur-tcp',
+    projets: () => { location.hash = 'projets'; return 'direction les projets…'; },
+    competences: 'R, Bash, Linux, Python, C, SQL, SLURM, Git, PyRosetta, GROMACS',
+    contact: () => { location.hash = 'contact'; return 'direction le contact…'; },
+    'cat contact.txt': () => { location.hash = 'contact'; return 'direction le contact…'; },
+    cv: () => { window.open('/cv-theo-syrvet.pdf', '_blank'); return 'ouverture du CV…'; },
+    sudo: 'bien essayé.',
+  };
+
+  function line(html: string, cls = '') {
+    const d = document.createElement('div');
+    if (cls) d.className = cls;
+    d.innerHTML = html;
+    body.appendChild(d);
+  }
+
+  function esc(s: string) {
+    return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = input.value.trim();
+    input.value = '';
+    if (!raw) return;
+    const cmd = raw.toLowerCase();
+    if (cmd === 'clear') { body.innerHTML = ''; return; }
+    line(`<b>$</b> ${esc(raw)}`);
+    const key = cmd.startsWith('sudo') ? 'sudo' : cmd;
+    const res = commands[key];
+    const out = typeof res === 'function' ? res() : res;
+    line(esc(out ?? `commande introuvable : ${raw}. Tape help.`), 'out');
+    body.scrollTop = body.scrollHeight;
+  });
+
+  document.getElementById('terminal')!.addEventListener('click', () => input.focus());
+</script>
+
+<style>
+  .hero {
+    padding-top: 96px;
+    padding-bottom: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero-text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--border-strong); color: var(--text-soft); font-size: 13px;
+  }
+  .badge-ok { background: #13231F; border-color: transparent; color: var(--ok); font-weight: 500; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: blink 2.4s infinite; }
+  h1 { font-size: clamp(38px, 10vw, 80px); overflow-wrap: anywhere; line-height: 0.98; letter-spacing: -0.03em; }
+  .accent { color: var(--accent); }
+  .lead { margin: 0; max-width: 560px; font-size: 19px; color: var(--text-soft); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .hero-visual { flex: 1 1 420px; min-width: 0; position: relative; }
+  .molecule { position: absolute; right: -20px; top: -70px; width: 360px; opacity: .55; pointer-events: none; }
+  .pulse { animation: pulse 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  .delay { animation-delay: 1.2s; }
+
+  .terminal {
+    position: relative;
+    border-radius: 18px;
+    background: #0A1013;
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+    overflow: hidden;
+    cursor: text;
+  }
+  .term-bar { display: flex; gap: 8px; align-items: center; padding: 14px 18px; border-bottom: 1px solid #1E2B31; }
+  .term-bar span { width: 11px; height: 11px; border-radius: 50%; background: #3A4A52; }
+  .term-bar em { margin-left: 10px; font: normal 12px var(--font-mono); color: var(--muted); }
+  .term-body {
+    overflow-wrap: anywhere;
+    padding: 22px 24px 4px;
+    font: 14px/1.85 var(--font-mono);
+    color: var(--text-soft);
+    height: 240px;
+    overflow-y: auto;
+  }
+  .term-body :global(b), .term-input b { color: var(--accent); font-weight: 500; }
+  .term-body :global(.out) { color: var(--text); margin-bottom: 8px; }
+  .term-body .ok { color: var(--ok); }
+  .hint { color: var(--muted); }
+  .term-input { display: flex; gap: 10px; align-items: center; padding: 8px 24px 22px; font: 14px var(--font-mono); }
+  .term-input input {
+    flex: 1; background: transparent; border: 0; outline: 0;
+    color: var(--text); font: inherit; caret-color: var(--accent);
+  }
+
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .6; } }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .pulse, .dot { animation: none; } }
+  @media (max-width: 640px) { .molecule { display: none; } .hero { padding-top: 64px; } }
+</style>

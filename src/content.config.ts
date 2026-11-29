@@ -1,0 +1,22 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    highlight: z.string().optional(),
+    tag: z.string(),
+    context: z.coerce.string(),
+    categories: z.array(z.enum(['bio', 'ia', 'sys', 'ux', 'sec'])),
+    stack: z.array(z.string()).default([]),
+    status: z.enum(['en-cours', 'termine']).default('termine'),
+    featured: z.boolean().default(false),
+    order: z.number().default(100),
+    links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+  }),
+});
+
+export const collections = { projects };

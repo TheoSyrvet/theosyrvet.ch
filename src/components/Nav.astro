@@ -1,0 +1,60 @@
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="/" class="brand">
+      <span class="logo">TS</span>
+      Théo Syrvet
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="/#projets">Projets</a>
+      <a href="/#parcours">Parcours</a>
+      <a href="/#competences">Compétences</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(13, 20, 23, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #1E2B31;
+  }
+  .nav-inner {
+    padding-top: 18px;
+    padding-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 700 18px var(--font-display);
+  }
+  .logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--bg);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    font-size: 15px;
+    color: var(--text-soft);
+  }
+  @media (max-width: 640px) {
+    nav { gap: 18px; font-size: 14px; }
+  }
+</style>

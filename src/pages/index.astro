@@ -1,0 +1,225 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+
+// Tout le contenu de la page d'accueil se modifie ici.
+
+const stats = [
+  { value: '8 309', label: 'designs de binders évalués' },
+  { value: '20', label: 'cibles thérapeutiques' },
+  { value: '6 / 6', label: 'note du mémoire de master' },
+  { value: '3', label: 'langues, FR EN DE' },
+];
+
+const now = [
+  {
+    title: 'Outil de sélection de binders',
+    text: "Transformer l'outil in silico issu de mon mémoire en un logiciel utilisable, en vue d'une demande de bourse InnoGAP à l'UNIGE.",
+  },
+  {
+    title: 'Publication du benchmark',
+    text: 'Révision du manuscrit de mémoire pour en faire un article scientifique, avec mes superviseurs.',
+  },
+  {
+    title: 'Ce site',
+    text: 'Conçu de A à Z avec Astro et publié automatiquement depuis GitHub.',
+  },
+];
+
+const timeline = [
+  {
+    when: '2026',
+    title: 'MSc en bioinformatique, Université de Genève',
+    text: "Mémoire noté 6 sur 6, sur l'évaluation comparative d'outils de design de binders protéiques.",
+  },
+  {
+    when: '[ANNÉE]',
+    title: 'BSc en biologie, Université de Lausanne',
+    text: 'Orientation biomédicale, avec des bases solides en chimie et en physique.',
+  },
+  {
+    when: 'Depuis 3 ans',
+    title: 'Enseignant remplaçant dans les écoles vaudoises',
+    text: "Mathématiques et sciences, au primaire comme au secondaire, en parallèle d'un appui scolaire régulier.",
+  },
+  {
+    when: '2022 à 2026',
+    title: 'Promoteur terrain, Promokant Promotions',
+    text: 'Conseil client en Romandie, à temps partiel pendant les études.',
+  },
+  {
+    when: 'Depuis 2016',
+    title: "Moniteur au camp KidsGame d'Echallens",
+    text: "Dix ans d'encadrement de jeunes, plus une saison de moniteur auxiliaire à l'École Suisse de Ski de Nendaz.",
+  },
+];
+
+const languages = [
+  { name: 'R', score: 4 },
+  { name: 'Bash et shell', score: 4 },
+  { name: 'Linux et Unix', score: 4 },
+  { name: 'Python', score: 3 },
+];
+
+const interests = ['Vélo de route', 'Horlogerie mécanique', 'Marchés financiers', 'Apiculture', 'Pêche', 'Monde agricole'];
+
+const email = '[TON EMAIL]';
+---
+
+<Base>
+  <Hero />
+
+  <section class="stats" aria-label="En quelques chiffres">
+    <div class="container stats-grid">
+      {stats.map((s) => (
+        <div>
+          <div class="stat-value">{s.value}</div>
+          <div class="muted stat-label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="eyebrow">En ce moment</div>
+    <h2 class="section-title">Ce sur quoi je travaille</h2>
+    <div class="now-grid">
+      {now.map((n) => (
+        <div class="card now reveal">
+          <span class="live">En cours</span>
+          <h3>{n.title}</h3>
+          <p class="soft">{n.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Projects />
+
+  <section id="parcours" class="container section parcours">
+    <div class="parcours-intro">
+      <div class="eyebrow">Parcours</div>
+      <h2 class="section-title" style="margin-bottom:18px">De la biologie au code</h2>
+      <p class="soft">
+        Une formation en biologie biomédicale, un master en bioinformatique et plusieurs années à enseigner.
+        J'aime autant faire tourner un pipeline sur GPU qu'expliquer une notion à une classe.
+      </p>
+    </div>
+    <ol class="timeline">
+      {timeline.map((t, i) => (
+        <li class="reveal">
+          <span class:list={['node', { first: i === 0 }]}></span>
+          <div class="when">{t.when}</div>
+          <div class="t-title">{t.title}</div>
+          <div class="soft t-text">{t.text}</div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="competences" class="container section">
+    <div class="eyebrow">Compétences</div>
+    <h2 class="section-title">Ma boîte à outils</h2>
+    <div class="skills-grid">
+      <div class="card skill reveal">
+        <h3>Langages</h3>
+        {languages.map((l) => (
+          <div class="lvl">
+            <div class="lvl-head"><span>{l.name}</span><span class="muted mono">{l.score}/5</span></div>
+            <div class="lvl-bar"><div style={`width:${l.score * 20}%`}></div></div>
+          </div>
+        ))}
+      </div>
+      <div class="card skill reveal">
+        <h3>Systèmes et infra</h3>
+        <p class="soft">Linux et Unix, SLURM sur cluster HPC, réseau TCP, programmation concurrente, C, SQL, Git</p>
+        <h3 class="mt">Bioinformatique</h3>
+        <p class="soft">RFdiffusion, ProteinMPNN, ColabFold, OpenFold3, PyRosetta, GROMACS</p>
+      </div>
+      <div class="card skill reveal">
+        <h3>Langues</h3>
+        <div class="langs">
+          <div><span>Français</span><span class="muted">langue maternelle</span></div>
+          <div><span>Anglais</span><span class="muted">courant</span></div>
+          <div><span>Allemand</span><span class="muted">intermédiaire</span></div>
+        </div>
+        <h3 class="mt">Sécurité</h3>
+        <p class="soft">Modules de hacking éthique et Advanced Security à l'UNIGE, entraînement régulier sur TryHackMe</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="eyebrow">Hors écran</div>
+    <h2 class="section-title" style="margin-bottom:28px">Ce qui m'anime aussi</h2>
+    <div class="interests">
+      {interests.map((i) => <span>{i}</span>)}
+    </div>
+  </section>
+
+  <section id="contact" class="container section">
+    <div class="card contact reveal">
+      <div class="contact-text">
+        <h2>Un projet, un poste, <span class="accent">une question</span> ?</h2>
+        <p class="soft">Je suis disponible dès maintenant, en Suisse romande ou à distance.</p>
+      </div>
+      <div class="contact-links">
+        <a href={`mailto:${email}`} class="btn btn-primary">{email}</a>
+        <a href="https://www.linkedin.com/in/theo-syrvet/" class="btn">LinkedIn</a>
+        <a href="https://github.com/TheoSyrvet" class="btn">GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .stats { border-top: 1px solid #1E2B31; border-bottom: 1px solid #1E2B31; background: var(--bg-alt); }
+  .stats-grid { padding-top: 36px; padding-bottom: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px; }
+  .stat-value { font: 700 40px var(--font-display); }
+  .stat-label { font-size: 14px; margin-top: 4px; }
+
+  .now-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .now { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+  .now h3 { font-size: 20px; font-weight: 600; }
+  .now p { margin: 0; font-size: 15px; }
+  .live { font: 500 12px var(--font-mono); color: var(--ok); text-transform: uppercase; }
+
+  .parcours { display: flex; flex-wrap: wrap; gap: 56px; }
+  .parcours-intro { flex: 1 1 300px; min-width: 0; }
+  .parcours-intro p { margin: 0; }
+  .timeline { flex: 2 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--border); }
+  .timeline li { position: relative; padding: 0 0 34px 32px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .node { position: absolute; left: -8px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #3E5258; }
+  .node.first { background: var(--accent); }
+  .when { font: 500 13px var(--font-mono); color: var(--muted); }
+  .t-title { font: 600 19px var(--font-display); margin-top: 4px; }
+  .t-text { font-size: 15px; margin-top: 6px; line-height: 1.55; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .skill { padding: 28px; }
+  .skill h3 { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+  .skill p { margin: 0; font-size: 15px; line-height: 1.8; }
+  .mt { margin-top: 24px; }
+  .lvl { margin-bottom: 14px; }
+  .lvl-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+  .mono { font-family: var(--font-mono); }
+  .lvl-bar { height: 6px; border-radius: 3px; background: var(--surface-2); }
+  .lvl-bar div { height: 100%; border-radius: 3px; background: var(--accent); }
+  .langs { display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+  .langs div { display: flex; justify-content: space-between; }
+
+  .interests { display: flex; flex-wrap: wrap; gap: 12px; }
+  .interests span { padding: 14px 22px; border-radius: 14px; border: 1px solid var(--border); transition: border-color .2s; }
+  .interests span:hover { border-color: var(--accent); }
+
+  .contact { border-radius: 28px; padding: 64px 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; }
+  .contact-text { flex: 1 1 480px; min-width: 0; }
+  .contact h2 { font-size: clamp(32px, 4.5vw, 44px); line-height: 1.08; margin-bottom: 16px; }
+  .contact p { margin: 0; font-size: 17px; }
+  .accent { color: var(--accent); }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; flex: 0 1 320px; }
+  .contact-links .btn { text-align: center; }
+  @media (max-width: 640px) { .contact { padding: 40px 24px; } }
+</style>
