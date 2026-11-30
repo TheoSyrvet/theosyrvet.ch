@@ -17,6 +17,8 @@ metrics:
 links:
   - label: Rapport complet, PDF
     url: /advanced-security-theo-syrvet.pdf
+  - label: Notebook de la démonstration
+    url: /replay-attack-demo.ipynb
 ---
 
 ## Le constat de départ
@@ -49,9 +51,38 @@ Après la scission entre Ethereum et Ethereum Classic, les deux chaînes partage
 
 Plutôt que de décrire le mécanisme, je l'ai reconstruit. J'ai réimplémenté la signature d'une transaction Ethereum depuis la clé privée, en reprenant la courbe secp256k1, la sérialisation RLP et l'empreinte Keccak-256, sans passer par une bibliothèque qui ferait le travail à ma place.
 
-Le premier scénario reproduit l'ancien format. La signature obtenue porte un `v` égal à 27 et couvre six éléments. Soumise à deux contextes de chaîne différents, elle retourne dans les deux cas l'expéditeur légitime. Le rejeu fonctionne.
+Le premier scénario reproduit l'ancien format. La transaction tient en six champs, et rien dans ce qui est signé ne dit à quel réseau elle est destinée.
 
-Le second applique l'EIP-155, la correction adoptée en 2016. L'empreinte signée couvre désormais neuf éléments, dont l'identifiant du réseau, et le `v` suit une nouvelle formule, la parité plus deux fois l'identifiant de chaîne plus trente-cinq. Sur le réseau d'origine, la transaction passe. Sur l'autre, le rejet est immédiat, parce que l'inversion de la formule produit une parité impossible. La signature est détectée comme malformée pour ce réseau.
+```python
+tx = [nonce, gas_price, gas_limit, to, value, data]
+hash_legacy = keccak(rlp.encode(tx))
+signature = private_key.sign_msg_hash(hash_legacy)
+```
+
+Soumise à deux contextes de chaîne différents, cette signature retourne dans les deux cas l'expéditeur légitime. Le rejeu fonctionne.
+
+Le second applique l'EIP-155, la correction adoptée en 2016. L'identifiant du réseau entre dans l'empreinte signée, qui passe de six à neuf éléments, et la composante `v` de la signature suit une nouvelle formule.
+
+```python
+tx = [nonce, gas_price, gas_limit, to, value, data, chain_id, 0, 0]
+hash_eip155 = keccak(rlp.encode(tx))
+v = parite + 2 * chain_id + 35
+```
+
+Les six champs fonctionnels n'ont pas bougé, et pourtant l'empreinte à signer n'est plus la même.
+
+```text
+Hash legacy  (6 champs)       : 0xf9e36c28c8cb35ad...52a51cd2713
+Hash EIP-155 (9 champs, id=1) : 0xdaf5a779ae972f97...db92e4c8e53
+```
+
+Du côté du nœud qui reçoit la transaction, la vérification inverse la formule. Pour une signature produite sur le réseau principal et rejouée sur Ethereum Classic, le calcul donne une parité qui ne vaut ni zéro ni un, ce qui est impossible. Le rejet est immédiat, sans même avoir à tenter la récupération de l'expéditeur.
+
+```python
+parite = v - 35 - 2 * chain_id
+if parite not in (0, 1):
+    return None  # signature malformée pour ce réseau
+```
 
 Pour vérifier que mon implémentation était juste et pas seulement cohérente avec elle-même, j'ai comparé mes valeurs à celles publiées dans la spécification officielle de l'EIP-155, puis à celles produites par une bibliothèque de référence. Les trois composantes de la signature correspondent exactement.
 
