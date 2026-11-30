@@ -31,7 +31,7 @@ const d = project.data;
     <div class="chips">{d.stack.map((s) => <span class="chip">{s}</span>)}</div>
     {d.links.length > 0 && (
       <div class="links">
-        {d.links.map((l) => <a href={l.url} class="btn">{l.label} →</a>)}
+        {d.links.map((l, i) => <a href={l.url} class:list={['btn', { 'btn-primary': i === 0 }]}>{l.label} →</a>)}
       </div>
     )}
     <div class="prose">
