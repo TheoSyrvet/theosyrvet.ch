@@ -8,6 +8,7 @@ const projects = defineCollection({
     title: z.string(),
     summary: z.string(),
     highlight: z.string().optional(),
+    metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     tag: z.string(),
     context: z.coerce.string(),
     categories: z.array(z.enum(['bio', 'ia', 'sys', 'ux', 'sec'])),

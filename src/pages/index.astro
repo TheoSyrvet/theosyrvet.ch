@@ -5,13 +5,6 @@ import Projects from '../components/Projects.astro';
 
 // Tout le contenu de la page d'accueil se modifie ici.
 
-const stats = [
-  { value: '8 309', label: 'designs de binders évalués' },
-  { value: '20', label: 'cibles thérapeutiques' },
-  { value: '6 / 6', label: 'note du mémoire de master' },
-  { value: '3', label: 'langues, FR EN DE' },
-];
-
 const now = [
   {
     title: 'Outil de sélection de binders',
@@ -70,18 +63,7 @@ const email = 'theo.syrvet911@gmail.com';
 <Base>
   <Hero />
 
-  <section class="stats" aria-label="En quelques chiffres">
-    <div class="container stats-grid">
-      {stats.map((s) => (
-        <div>
-          <div class="stat-value">{s.value}</div>
-          <div class="muted stat-label">{s.label}</div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="container section">
+  <section class="container now-section">
     <div class="eyebrow">En ce moment</div>
     <h2 class="section-title">Ce sur quoi je travaille</h2>
     <div class="now-grid">
@@ -174,11 +156,7 @@ const email = 'theo.syrvet911@gmail.com';
 </Base>
 
 <style>
-  .stats { border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); background: var(--bg-alt); }
-  .stats-grid { padding-top: 36px; padding-bottom: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px; }
-  .stat-value { font: 800 40px var(--font-display); letter-spacing: -0.03em; }
-  .stat-label { font-size: 14px; margin-top: 4px; }
-
+  .now-section { padding-top: 24px; }
   .now-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
   .now { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
   .now h3 { font-size: 20px; font-weight: 700; }

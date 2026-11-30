@@ -3,6 +3,15 @@ title: PACE, un benchmark des outils de conception de binders protéiques
 summary: J'ai intégré cinq outils de design de novo dans un workflow HPC sur le cluster Baobab, puis comparé leurs résultats sur 20 cibles thérapeutiques.
 highlight: Résultat clé, les scores de confiance d'OpenFold3 et l'énergie MM-PBSA divergent nettement, ce qui remet en question l'usage d'un seul score pour trier les designs.
 tag: Projet phare
+metrics:
+  - value: '8 309'
+    label: designs évalués
+  - value: '20'
+    label: cibles thérapeutiques
+  - value: '5'
+    label: outils d'IA comparés
+  - value: '6 / 6'
+    label: note du mémoire
 context: Mémoire de master, UNIGE, 2026
 categories: [bio, sys]
 stack: [SLURM, RFdiffusion, BindCraft, BoltzGen, PyRosetta, GROMACS, OpenFold3]

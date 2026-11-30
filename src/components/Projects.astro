@@ -46,6 +46,13 @@ const ranking = [
         <h3>{p.data.title}</h3>
         <p class="soft">{p.data.summary}</p>
         {p.data.highlight && <p class="soft">{p.data.highlight}</p>}
+        {p.data.metrics.length > 0 && (
+          <dl class="metrics">
+            {p.data.metrics.map((m) => (
+              <div><dt>{m.value}</dt><dd>{m.label}</dd></div>
+            ))}
+          </dl>
+        )}
         <div class="chips">{p.data.stack.map((s) => <span class="chip">{s}</span>)}</div>
         <div class="links">
           {p.data.links.map((l) => <a href={l.url} class="accent-link">{l.label} →</a>)}
@@ -118,6 +125,10 @@ const ranking = [
   .featured-main .meta { justify-content: flex-start; }
   .featured h3 { font-size: 32px; font-weight: 800; line-height: 1.15; }
   .featured p { margin: 0; line-height: 1.65; }
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 4px 0; padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .metrics dt { font: 800 28px var(--font-display); letter-spacing: -0.03em; }
+  .metrics dd { margin: 2px 0 0; font-size: 13px; color: var(--muted); line-height: 1.35; }
+  @media (max-width: 640px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .links { display: flex; flex-wrap: wrap; gap: 20px; font-weight: 500; margin-top: 6px; }
   .accent-link { color: var(--accent); }
   .featured-side {
