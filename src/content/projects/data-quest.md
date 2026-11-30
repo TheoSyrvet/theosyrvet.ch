@@ -57,8 +57,6 @@ Les critiques, elles, portaient ailleurs. Le retour obligatoire à la carte entr
 
 La version haute fidélité a été construite sur Figma. Cent vingt-neuf écrans au format iPhone 16, sept modules complets, une identité pixel-art avec une palette stricte de douze couleurs, et un enchaînement entièrement navigable.
 
-![Deux écrans du prototype interactif réalisé sur Figma](/data-quest-figma.jpg)
-
 La vraie difficulté n'était pas de dessiner un bel écran, mais de tenir une hiérarchie visuelle cohérente sur cent vingt-neuf. Côté technique, il a fallu corriger des délais d'animation qui rendaient les transitions poussives.
 
 Les critiques de la phase papier ont toutes été traitées. Un bouton mène directement au niveau suivant depuis l'écran de victoire, et le concept est annoncé dès l'accueil.
