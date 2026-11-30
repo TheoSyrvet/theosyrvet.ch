@@ -5,7 +5,7 @@ tag: Systèmes
 context: UNIGE
 categories: [sys]
 stack: [C, Unix, POSIX]
-order: 6
+order: 7
 ---
 
-[DÉCRIRE CE QUE FAIT LE SHELL ET CE QUE TU AS APPRIS]
+Réalisé dans les cours de programmation système de l'Université de Genève, ce projet consistait à écrire un interpréteur de commandes en C. C'est le meilleur moyen de comprendre ce qui se passe réellement quand on tape une commande dans un terminal.

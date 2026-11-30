@@ -5,7 +5,7 @@ tag: Sécurité
 context: UNIGE et TryHackMe
 categories: [sec]
 stack: [nmap, Wireshark, Cryptographie]
-order: 8
+order: 9
 ---
 
 À l'UNIGE, j'ai suivi le module de gestion des risques, cycle de vie de l'information et hacking éthique, ainsi que le cours Advanced Security. Je continue à m'entraîner sur TryHackMe.

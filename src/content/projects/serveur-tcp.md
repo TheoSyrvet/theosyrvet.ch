@@ -5,7 +5,7 @@ tag: Réseau
 context: UNIGE
 categories: [sys]
 stack: [C, TCP, Threads]
-order: 7
+order: 8
 ---
 
-[DÉCRIRE LE PROJET]
+Dans les cours de programmation système et réseau de l'Université de Genève, j'ai travaillé sur la communication par sockets TCP, le verrouillage de fichiers et la programmation concurrente en C. Ces bases me servent aujourd'hui dès qu'il s'agit de comprendre un serveur, un cluster ou un problème réseau.

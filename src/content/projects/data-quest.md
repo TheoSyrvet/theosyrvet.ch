@@ -1,11 +1,19 @@
 ---
 title: Data Quest
-summary: Projet d'interfaces personne-machine mené avec Raouen dans le cours IPM de l'UNIGE.
+summary: Une application mobile ludique qui sensibilise les jeunes adultes à la protection de leurs données, conçue avec les utilisateurs de la première enquête jusqu'au prototype testé.
 tag: UX
 context: Cours IPM, UNIGE
 categories: [ux]
-stack: [UX, Design d'interface]
-order: 5
+stack: [Recherche utilisateur, Prototypage, Tests d'utilisabilité]
+order: 6
 ---
 
-[DÉCRIRE LE PROJET EN QUELQUES PHRASES]
+Data Quest est un projet d'interfaces personne-machine mené avec Raouen dans le cadre du cours IPM de l'Université de Genève, avec un client réel.
+
+## La démarche
+
+Nous sommes partis d'une enquête auprès de 62 personnes pour comprendre ce que les jeunes adultes savent de leurs données personnelles. Trois maquettes ont ensuite été testées auprès de 14 participants, puis le prototype final a atteint 129 écrans au fil de cinq itérations.
+
+## Le résultat
+
+Le score d'utilisabilité standardisé est passé de 82 à 86 sur 100 entre deux phases de test.

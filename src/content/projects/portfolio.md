@@ -6,7 +6,7 @@ context: "2026"
 categories: [sys]
 stack: [Astro, GitHub Actions, CSS]
 status: en-cours
-order: 9
+order: 10
 links:
   - label: Code source
     url: https://github.com/TheoSyrvet/theosyrvet.ch
