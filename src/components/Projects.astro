@@ -106,7 +106,7 @@ const ranking = [
     transition: all .2s;
   }
   .filters button:hover { border-color: var(--accent); color: var(--text); }
-  .filters button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+  .filters button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--ink); font-weight: 600; }
 
   .meta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; font-size: 13px; }
   .tag { font: 500 12px var(--font-mono); color: var(--accent); text-transform: uppercase; }
@@ -116,12 +116,12 @@ const ranking = [
   .featured[hidden], .project[hidden] { display: none; }
   .featured-main { flex: 1 1 520px; min-width: 0; padding: 40px; display: flex; flex-direction: column; gap: 18px; }
   .featured-main .meta { justify-content: flex-start; }
-  .featured h3 { font-size: 32px; line-height: 1.15; }
+  .featured h3 { font-size: 32px; font-weight: 800; line-height: 1.15; }
   .featured p { margin: 0; line-height: 1.65; }
   .links { display: flex; flex-wrap: wrap; gap: 20px; font-weight: 500; margin-top: 6px; }
   .accent-link { color: var(--accent); }
   .featured-side {
-    flex: 1 1 380px; min-width: 0; padding: 40px; background: #0A1013;
+    flex: 1 1 380px; min-width: 0; padding: 40px; background: var(--term);
     border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; justify-content: center;
   }
   .side-title { font: 500 12px var(--font-mono); color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
@@ -134,7 +134,7 @@ const ranking = [
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
   .project { padding: 30px; display: flex; flex-direction: column; gap: 14px; transition: transform .25s, border-color .25s; }
   .project:hover { color: inherit; transform: translateY(-4px); border-color: var(--accent); }
-  .project h3 { font-size: 22px; line-height: 1.25; font-weight: 600; }
+  .project h3 { font-size: 22px; line-height: 1.25; font-weight: 700; }
   .project p { margin: 0; font-size: 15px; }
   .grow { flex-grow: 1; }
 

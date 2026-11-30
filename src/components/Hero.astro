@@ -1,9 +1,5 @@
 <section class="container hero" id="top">
   <div class="hero-text">
-    <div class="badges">
-      <span class="badge badge-ok"><span class="dot"></span>Disponible dès maintenant</span>
-      <span class="badge">Cheseaux-sur-Lausanne, Suisse</span>
-    </div>
     <h1>Bioinformatique,<br />systèmes et <span class="accent">curiosité</span>.</h1>
     <p class="lead">
       Je suis Théo, diplômé du Master en informatique et biologie de l'Université de Genève. Je construis des
@@ -18,12 +14,12 @@
 
   <div class="hero-visual">
     <svg class="molecule" viewBox="0 0 420 300" aria-hidden="true">
-      <g stroke="#2E4650" stroke-width="2" fill="none">
+      <g stroke="#1E3347" stroke-width="2" fill="none">
         <path d="M40 220 L110 160 L180 190 L240 110 L310 140 L370 70" />
         <path d="M110 160 L130 80 L240 110" />
         <path d="M180 190 L220 260 L310 140" />
       </g>
-      <g fill="#2E4650">
+      <g fill="#1E3347">
         <circle cx="40" cy="220" r="7" /><circle cx="110" cy="160" r="10" />
         <circle cx="130" cy="80" r="6" /><circle cx="180" cy="190" r="8" />
         <circle cx="220" cy="260" r="6" /><circle cx="310" cy="140" r="9" />
@@ -36,10 +32,13 @@
       <div class="term-bar">
         <span></span><span></span><span></span>
         <em>theo@portfolio ~</em>
+        <strong class="status">disponible</strong>
       </div>
       <div class="term-body" id="term-body" aria-live="polite">
         <div><b>$</b> whoami</div>
         <div class="out">théo syrvet, bioinformaticien</div>
+        <div><b>$</b> cat statut.txt</div>
+        <div class="out">disponible dès maintenant, lausanne</div>
         <div><b>$</b> ls projets/</div>
         <div class="out ok">pace-benchmark  beecoach  chatbot-trilingue<br />data-quest  binder-select  shell-c</div>
         <div class="hint">Tape <b>help</b> pour voir les commandes.</div>
@@ -58,9 +57,11 @@
   const input = document.getElementById('term-cmd') as HTMLInputElement;
 
   const commands: Record<string, string | (() => string)> = {
-    help: 'commandes : whoami, ls, projets, competences, contact, cv, clear',
+    help: 'commandes : whoami, statut, ls, projets, competences, contact, cv, clear',
+    statut: 'disponible dès maintenant, lausanne',
+    'cat statut.txt': 'disponible dès maintenant, lausanne',
     whoami: 'théo syrvet, master en informatique et biologie (UNIGE), basé près de Lausanne',
-    ls: 'projets/  cv.pdf  contact.txt',
+    ls: 'projets/  cv.pdf  statut.txt  contact.txt',
     'ls projets': 'pace-benchmark  binder-select  beecoach  chatbot-trilingue  ville-de-geneve  data-quest  shell-c',
     'ls projets/': 'pace-benchmark  binder-select  beecoach  chatbot-trilingue  ville-de-geneve  data-quest  shell-c',
     projets: () => { location.hash = 'projets'; return 'direction les projets…'; },
@@ -109,16 +110,8 @@
     gap: 56px;
     align-items: center;
   }
-  .hero-text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
-  .badges { display: flex; flex-wrap: wrap; gap: 10px; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 7px 14px; border-radius: 999px;
-    border: 1px solid var(--border-strong); color: var(--text-soft); font-size: 13px;
-  }
-  .badge-ok { background: #13231F; border-color: transparent; color: var(--ok); font-weight: 500; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: blink 2.4s infinite; }
-  h1 { font-size: clamp(38px, 10vw, 80px); overflow-wrap: anywhere; line-height: 0.98; letter-spacing: -0.03em; }
+  .hero-text { flex: 1.25 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  h1 { font-size: clamp(32px, 8.4vw, 58px); font-weight: 800; line-height: 1.02; letter-spacing: -0.04em; }
   .accent { color: var(--accent); }
   .lead { margin: 0; max-width: 560px; font-size: 19px; color: var(--text-soft); }
   .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -131,26 +124,27 @@
   .terminal {
     position: relative;
     border-radius: 18px;
-    background: #0A1013;
+    background: var(--term);
     border: 1px solid var(--border);
     box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
     overflow: hidden;
     cursor: text;
   }
-  .term-bar { display: flex; gap: 8px; align-items: center; padding: 14px 18px; border-bottom: 1px solid #1E2B31; }
-  .term-bar span { width: 11px; height: 11px; border-radius: 50%; background: #3A4A52; }
+  .term-bar { display: flex; gap: 8px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+  .term-bar span { width: 11px; height: 11px; border-radius: 50%; background: var(--border-strong); }
+  .status { margin-left: auto; font: 500 12px var(--font-mono); color: var(--accent); }
   .term-bar em { margin-left: 10px; font: normal 12px var(--font-mono); color: var(--muted); }
   .term-body {
     overflow-wrap: anywhere;
     padding: 22px 24px 4px;
     font: 14px/1.85 var(--font-mono);
     color: var(--text-soft);
-    height: 240px;
+    height: 296px;
     overflow-y: auto;
   }
   .term-body :global(b), .term-input b { color: var(--accent); font-weight: 500; }
   .term-body :global(.out) { color: var(--text); margin-bottom: 8px; }
-  .term-body .ok { color: var(--ok); }
+  .term-body .ok { color: var(--accent-2); }
   .hint { color: var(--muted); }
   .term-input { display: flex; gap: 10px; align-items: center; padding: 8px 24px 22px; font: 14px var(--font-mono); }
   .term-input input {
@@ -159,7 +153,6 @@
   }
 
   @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .6; } }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-  @media (prefers-reduced-motion: reduce) { .pulse, .dot { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
   @media (max-width: 640px) { .molecule { display: none; } .hero { padding-top: 64px; } }
 </style>

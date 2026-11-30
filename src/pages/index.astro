@@ -174,16 +174,16 @@ const email = 'theo.syrvet911@gmail.com';
 </Base>
 
 <style>
-  .stats { border-top: 1px solid #1E2B31; border-bottom: 1px solid #1E2B31; background: var(--bg-alt); }
+  .stats { border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); background: var(--bg-alt); }
   .stats-grid { padding-top: 36px; padding-bottom: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px; }
-  .stat-value { font: 700 40px var(--font-display); }
+  .stat-value { font: 800 40px var(--font-display); letter-spacing: -0.03em; }
   .stat-label { font-size: 14px; margin-top: 4px; }
 
   .now-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
   .now { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
-  .now h3 { font-size: 20px; font-weight: 600; }
+  .now h3 { font-size: 20px; font-weight: 700; }
   .now p { margin: 0; font-size: 15px; }
-  .live { font: 500 12px var(--font-mono); color: var(--ok); text-transform: uppercase; }
+  .live { font: 500 12px var(--font-mono); color: var(--accent-2); text-transform: uppercase; }
 
   .parcours { display: flex; flex-wrap: wrap; gap: 56px; }
   .parcours-intro { flex: 1 1 300px; min-width: 0; }
@@ -191,15 +191,15 @@ const email = 'theo.syrvet911@gmail.com';
   .timeline { flex: 2 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--border); }
   .timeline li { position: relative; padding: 0 0 34px 32px; }
   .timeline li:last-child { padding-bottom: 0; }
-  .node { position: absolute; left: -8px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #3E5258; }
+  .node { position: absolute; left: -8px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--border-strong); }
   .node.first { background: var(--accent); }
   .when { font: 500 13px var(--font-mono); color: var(--muted); }
-  .t-title { font: 600 19px var(--font-display); margin-top: 4px; }
+  .t-title { font: 700 19px var(--font-display); margin-top: 4px; }
   .t-text { font-size: 15px; margin-top: 6px; line-height: 1.55; }
 
   .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
   .skill { padding: 28px; }
-  .skill h3 { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+  .skill h3 { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
   .skill p { margin: 0; font-size: 15px; line-height: 1.8; }
   .mt { margin-top: 24px; }
   .lvl { margin-bottom: 14px; }
