@@ -3,7 +3,7 @@ title: Data Quest
 summary: Une application mobile ludique qui sensibilise les jeunes adultes à la protection de leurs données, conçue avec les utilisateurs de la première enquête jusqu'au prototype testé.
 domain: UX
 org: Cours IPM, UNIGE
-year: "2025"
+year: "2026"
 categories: [ux]
 stack: [Recherche utilisateur, Prototypage, Tests d'utilisabilité]
 order: 6

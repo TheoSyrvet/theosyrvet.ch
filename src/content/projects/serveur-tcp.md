@@ -3,7 +3,7 @@ title: Serveur TCP et programmation concurrente
 summary: Sockets, verrouillage de fichiers et accès concurrents, pour comprendre ce qui se passe sous les applications réseau.
 domain: Systèmes
 org: UNIGE
-year: "2024 à 2026"
+year: "2025"
 categories: [sys]
 stack: [C, TCP, Threads]
 order: 8
