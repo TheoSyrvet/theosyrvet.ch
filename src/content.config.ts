@@ -19,6 +19,7 @@ const projects = defineCollection({
     stack: z.array(z.string()).default([]),
     status: z.enum(['en-cours', 'termine']).default('termine'),
     featured: z.boolean().default(false),
+    viewer: z.boolean().default(false),
     order: z.number().default(100),
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
   }),

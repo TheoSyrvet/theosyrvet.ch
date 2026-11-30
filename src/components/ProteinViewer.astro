@@ -1,0 +1,231 @@
+---
+// Visualiseur 3D des cibles du benchmark. La structure est chargée depuis la
+// Protein Data Bank au moment où le visiteur ouvre le visualiseur.
+const targets = [
+  { pdb: '1YCR', name: 'MDM2', partner: 'peptide p53', cls: 'Régulateur oncogénique' },
+  { pdb: '4ZQK', name: 'PD-L1', partner: 'PD-1', cls: 'Point de contrôle immunitaire' },
+  { pdb: '6M0J', name: 'Spike RBD', partner: 'ACE2', cls: 'Protéine virale' },
+  { pdb: '2AZ5', name: 'TNF-α', partner: 'inhibiteur', cls: 'Cytokine inflammatoire' },
+  { pdb: '1VPF', name: 'VEGF-A', partner: 'dimère', cls: 'Facteur angiogénique' },
+  { pdb: '5VAI', name: 'GLP-1R', partner: 'peptide GLP-1', cls: 'Récepteur couplé aux protéines G' },
+];
+---
+
+<figure class="viewer" data-viewer>
+  <figcaption class="head">
+    <div>
+      <div class="eyebrow">Structures</div>
+      <h3>Six des vingt cibles du benchmark</h3>
+    </div>
+    <div class="switcher" role="group" aria-label="Choisir une cible">
+      {targets.map((t, i) => (
+        <button type="button" data-pdb={t.pdb} data-name={t.name} data-partner={t.partner} data-cls={t.cls} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {t.name}
+        </button>
+      ))}
+    </div>
+  </figcaption>
+
+  <div class="stage">
+    <div class="canvas" data-canvas></div>
+    <button type="button" class="start" data-start>
+      <span class="start-inner">
+        <span class="play">▶</span>
+        Afficher la structure en 3D
+        <small>Chargement depuis la Protein Data Bank, environ 1 Mo</small>
+      </span>
+    </button>
+    <div class="status" data-status hidden></div>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot target"></i>Cible</span>
+    <span><i class="dot partner"></i><span data-partner-label>Partenaire naturel</span></span>
+    <span class="muted" data-caption>MDM2, régulateur oncogénique. Structure 1YCR.</span>
+  </div>
+</figure>
+
+<script>
+  type Target = { pdb: string; name: string; partner: string; cls: string };
+
+  const root = document.querySelector<HTMLElement>('[data-viewer]');
+  if (root) {
+    const canvas = root.querySelector<HTMLElement>('[data-canvas]')!;
+    const startBtn = root.querySelector<HTMLButtonElement>('[data-start]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const caption = root.querySelector<HTMLElement>('[data-caption]')!;
+    const partnerLabel = root.querySelector<HTMLElement>('[data-partner-label]')!;
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pdb]'));
+
+    let viewer: any = null;
+    let loading = false;
+
+    const say = (msg: string) => {
+      status.textContent = msg;
+      status.hidden = !msg;
+    };
+
+    function loadScript(): Promise<void> {
+      if ((window as any).$3Dmol) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = '/js/3dmol.min.js';
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('script'));
+        document.head.appendChild(s);
+      });
+    }
+
+    function paint() {
+      const $3Dmol = (window as any).$3Dmol;
+      const model = viewer.getModel();
+      const atoms = model.selectedAtoms({});
+      const chains: string[] = [];
+      atoms.forEach((a: any) => {
+        if (!chains.includes(a.chain)) chains.push(a.chain);
+      });
+      // La plus petite chaîne est le partenaire, les autres forment la cible.
+      const counts = chains
+        .map((c) => ({ c, n: model.selectedAtoms({ chain: c }).length }))
+        .sort((a, b) => b.n - a.n);
+      const cut = Math.max(1, counts.length - 1);
+      const targetChains = counts.slice(0, cut).map((x) => x.c);
+      const partnerChains = counts.slice(cut).map((x) => x.c);
+
+      viewer.setStyle({}, { cartoon: { color: '#5E7A91' } });
+      viewer.setStyle({ chain: partnerChains }, { cartoon: { color: '#7CC4FF' } });
+      viewer.zoomTo();
+      viewer.zoom(1.15);
+      viewer.render();
+      viewer.spin('y', 0.35);
+
+      // La surface est lourde, on ne la calcule que sur les structures modestes
+      // et seulement après le premier rendu.
+      if (atoms.length < 3500) {
+        setTimeout(() => {
+          try {
+            viewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.1, color: '#9FB6C7' }, { chain: targetChains });
+            viewer.render();
+          } catch {
+            /* la surface est un bonus, son échec ne casse rien */
+          }
+        }, 60);
+      }
+    }
+
+    async function fetchStructure(pdb: string): Promise<string> {
+      const sources = [
+        `https://files.rcsb.org/download/${pdb}.pdb`,
+        `https://www.ebi.ac.uk/pdbe/entry-files/download/pdb${pdb.toLowerCase()}.ent`,
+      ];
+      let last: unknown = null;
+      for (const url of sources) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) return await res.text();
+          last = new Error(String(res.status));
+        } catch (e) {
+          last = e;
+        }
+      }
+      throw last ?? new Error('pdb');
+    }
+
+    async function show(t: Target) {
+      if (loading) return;
+      loading = true;
+      say(`Chargement de ${t.name}…`);
+      try {
+        await loadScript();
+        const $3Dmol = (window as any).$3Dmol;
+        if (!viewer) {
+          viewer = $3Dmol.createViewer(canvas, { backgroundColor: '#070B10', antialias: true });
+        }
+        viewer.clear();
+        viewer.addModel(await fetchStructure(t.pdb), 'pdb');
+        paint();
+        caption.textContent = `${t.name}, ${t.cls.toLowerCase()}. Structure ${t.pdb}.`;
+        partnerLabel.textContent = t.partner.charAt(0).toUpperCase() + t.partner.slice(1);
+        say('');
+        startBtn.hidden = true;
+        canvas.classList.add('ready');
+      } catch {
+        say('La structure n\'a pas pu être chargée. Réessaie dans un moment, ou consulte la fiche ' + t.pdb + ' sur rcsb.org.');
+      } finally {
+        loading = false;
+      }
+    }
+
+    const read = (b: HTMLButtonElement): Target => ({
+      pdb: b.dataset.pdb!,
+      name: b.dataset.name!,
+      partner: b.dataset.partner!,
+      cls: b.dataset.cls!,
+    });
+
+    // La rotation automatique s'arrête dès que le visiteur manipule la structure.
+    canvas.addEventListener('pointerdown', () => viewer && viewer.spin(false));
+
+    startBtn.addEventListener('click', () => show(read(buttons[0])));
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        show(read(b));
+      })
+    );
+  }
+</script>
+
+<style>
+  .viewer { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+  .head {
+    display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between;
+    padding: 24px 24px 20px;
+  }
+  .head h3 { margin: 8px 0 0; font-size: 22px; font-weight: 700; }
+  .switcher { display: flex; flex-wrap: wrap; gap: 6px; }
+  .switcher button {
+    padding: 8px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border-strong); background: transparent;
+    color: var(--text-soft); font: 500 13px var(--font-body); transition: all .2s;
+  }
+  .switcher button:hover { border-color: var(--accent); color: var(--text); }
+  .switcher button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+  .stage { position: relative; background: var(--term); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .canvas { position: relative; height: 420px; }
+  .canvas.ready { cursor: grab; }
+  .canvas :global(canvas) { border-radius: 0; }
+
+  .start {
+    position: absolute; inset: 0; width: 100%; border: 0; background: transparent;
+    color: var(--text); cursor: pointer; display: grid; place-items: center; font: inherit;
+  }
+  .start-inner { display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 600; }
+  .start small { font: 400 13px var(--font-body); color: var(--muted); }
+  .play {
+    width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--ink); margin-bottom: 6px; transition: transform .2s;
+  }
+  .start:hover .play { transform: scale(1.08); }
+
+  .status {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font: 14px var(--font-mono); color: var(--muted); pointer-events: none; text-align: center; padding: 20px;
+  }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
+    padding: 16px 24px; font-size: 13px; color: var(--text-soft);
+  }
+  .legend span { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.target { background: #5E7A91; }
+  .dot.partner { background: var(--accent); }
+
+  @media (max-width: 640px) {
+    .canvas { height: 320px; }
+    .head { padding: 20px 18px 16px; }
+    .legend { padding: 14px 18px; }
+  }
+</style>

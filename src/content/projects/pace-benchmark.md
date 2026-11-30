@@ -8,6 +8,7 @@ year: "2026"
 categories: [bio, sys]
 stack: [SLURM, RFdiffusion, BindCraft, BoltzGen, PyRosetta, GROMACS, OpenFold3]
 featured: true
+viewer: true
 order: 1
 metrics:
   - value: '8 309'
