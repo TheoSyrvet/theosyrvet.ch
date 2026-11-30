@@ -6,6 +6,9 @@ org: Cours IPM, UNIGE
 year: "2026"
 categories: [ux]
 stack: [Recherche utilisateur, Prototypage papier, Figma, Tests d'utilisabilité, SUS]
+links:
+  - label: Le fichier Figma, 129 écrans
+    url: https://www.figma.com/design/FYblA2wbyEG0DbvvhX0g1G/figma-data-quest-raoeun-Theo?node-id=0-1
 order: 6
 metrics:
   - value: '62'
