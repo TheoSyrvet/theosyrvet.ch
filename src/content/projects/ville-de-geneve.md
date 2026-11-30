@@ -5,7 +5,7 @@ domain: Systèmes
 org: UNIGE
 year: "2025"
 categories: [sys]
-stack: [Analyse des besoins, Modélisation des processus, Règles de gestion, RGPD]
+stack: [Agile Scrum, Architecture, Analyse des besoins, Modélisation des processus, RGPD]
 order: 5
 metrics:
   - value: '8'
@@ -20,7 +20,7 @@ metrics:
 
 Un système de vélos partagés n'échoue presque jamais sur son application mobile. Il échoue sur le terrain. Les stations se vident aux heures de pointe et débordent ailleurs, la maintenance arrive après la panne plutôt qu'avant, et les coûts d'exploitation grimpent sans que le service s'améliore.
 
-Notre travail, dans le cours de gestion de systèmes d'information, consistait à concevoir le système entier avant toute réalisation. Pas une maquette d'application, mais l'architecture de ce que la municipalité devrait réellement piloter.
+Notre travail, dans le cours de gestion de systèmes d'information, consistait à concevoir le système entier avant toute réalisation. Pas une maquette d'application, mais l'architecture de ce que la municipalité devrait réellement piloter. Le cadrage suivait la méthode Agile Scrum.
 
 ## La démarche
 
@@ -29,6 +29,12 @@ Nous sommes partis des acteurs, en les classant selon ce que le projet leur fait
 De là sont nés huit objectifs, de la mobilité durable à la conformité réglementaire, puis leur décomposition en quatre objectifs de système d'information, la location, la maintenance, la redistribution et la sécurité.
 
 Le modèle de concepts fixe ensuite le vocabulaire du système, quatorze notions qui vont de l'usager et son abonnement jusqu'au ticket de maintenance et à la tournée de distribution. Six processus décrivent comment tout cela fonctionne ensemble.
+
+## De l'analyse à l'architecture
+
+Une fois les besoins stabilisés, le système a été découpé en cinq sous-systèmes et dix-huit composants, puis traduit en une feuille de route de mise en oeuvre en trois vagues.
+
+Ce découpage n'est pas un exercice de style. Il décide de ce qui peut être livré en premier, de ce qui doit attendre, et de ce qui peut évoluer sans tout casser. Une municipalité ne déploie pas un service de mobilité d'un bloc, elle l'ouvre progressivement, et l'architecture doit le permettre.
 
 ## Les règles, là où le système devient concret
 
