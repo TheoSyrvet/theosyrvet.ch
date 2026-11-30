@@ -13,20 +13,6 @@
   </div>
 
   <div class="hero-visual">
-    <svg class="molecule" viewBox="0 0 420 300" aria-hidden="true">
-      <g stroke="#1E3347" stroke-width="2" fill="none">
-        <path d="M40 220 L110 160 L180 190 L240 110 L310 140 L370 70" />
-        <path d="M110 160 L130 80 L240 110" />
-        <path d="M180 190 L220 260 L310 140" />
-      </g>
-      <g fill="#1E3347">
-        <circle cx="40" cy="220" r="7" /><circle cx="110" cy="160" r="10" />
-        <circle cx="130" cy="80" r="6" /><circle cx="180" cy="190" r="8" />
-        <circle cx="220" cy="260" r="6" /><circle cx="310" cy="140" r="9" />
-      </g>
-      <circle class="pulse" cx="240" cy="110" r="12" fill="var(--accent)" />
-      <circle class="pulse delay" cx="370" cy="70" r="8" fill="var(--accent)" />
-    </svg>
 
     <div class="terminal" id="terminal">
       <div class="term-bar">
@@ -117,9 +103,6 @@
   .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
 
   .hero-visual { flex: 1 1 420px; min-width: 0; position: relative; }
-  .molecule { position: absolute; right: -20px; top: -70px; width: 360px; opacity: .55; pointer-events: none; }
-  .pulse { animation: pulse 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-  .delay { animation-delay: 1.2s; }
 
   .terminal {
     position: relative;
@@ -152,7 +135,5 @@
     color: var(--text); font: inherit; caret-color: var(--accent);
   }
 
-  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .6; } }
-  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
-  @media (max-width: 640px) { .molecule { display: none; } .hero { padding-top: 64px; } }
+  @media (max-width: 640px) { .hero { padding-top: 64px; } }
 </style>
