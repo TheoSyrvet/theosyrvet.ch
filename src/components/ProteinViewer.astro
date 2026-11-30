@@ -1,13 +1,13 @@
 ---
-// Visualiseur 3D des cibles du benchmark. La structure est chargée depuis la
-// Protein Data Bank au moment où le visiteur ouvre le visualiseur.
+// Visualiseur 3D des cibles du benchmark. Les structures viennent de la Protein
+// Data Bank et les noms affichés dans la légende sont lus dans le fichier lui-même.
 const targets = [
-  { pdb: '1YCR', name: 'MDM2', partner: 'peptide p53', cls: 'Régulateur oncogénique' },
-  { pdb: '4ZQK', name: 'PD-L1', partner: 'PD-1', cls: 'Point de contrôle immunitaire' },
-  { pdb: '6M0J', name: 'Spike RBD', partner: 'ACE2', cls: 'Protéine virale' },
-  { pdb: '2AZ5', name: 'TNF-α', partner: 'inhibiteur', cls: 'Cytokine inflammatoire' },
-  { pdb: '1VPF', name: 'VEGF-A', partner: 'dimère', cls: 'Facteur angiogénique' },
-  { pdb: '5VAI', name: 'GLP-1R', partner: 'peptide GLP-1', cls: 'Récepteur couplé aux protéines G' },
+  { pdb: '1YCR', name: 'MDM2', cls: 'Régulateur oncogénique' },
+  { pdb: '4ZQK', name: 'PD-L1', cls: 'Point de contrôle immunitaire' },
+  { pdb: '6M0J', name: 'Spike RBD', cls: 'Protéine virale' },
+  { pdb: '1DJS', name: 'FGFR2', cls: 'Récepteur à activité tyrosine kinase' },
+  { pdb: '2E9W', name: 'KIT', cls: 'Récepteur à activité tyrosine kinase' },
+  { pdb: '3ODU', name: 'CXCR4', cls: 'Récepteur couplé aux protéines G' },
 ];
 ---
 
@@ -19,7 +19,7 @@ const targets = [
     </div>
     <div class="switcher" role="group" aria-label="Choisir une cible">
       {targets.map((t, i) => (
-        <button type="button" data-pdb={t.pdb} data-name={t.name} data-partner={t.partner} data-cls={t.cls} aria-pressed={i === 0 ? 'true' : 'false'}>
+        <button type="button" data-pdb={t.pdb} data-name={t.name} data-cls={t.cls} aria-pressed={i === 0 ? 'true' : 'false'}>
           {t.name}
         </button>
       ))}
@@ -32,21 +32,21 @@ const targets = [
       <span class="start-inner">
         <span class="play">▶</span>
         Afficher la structure en 3D
-        <small>Chargement depuis la Protein Data Bank, environ 1 Mo</small>
+        <small>Chargement depuis la Protein Data Bank</small>
       </span>
     </button>
-    <div class="status" data-status hidden></div>
+    <p class="status" data-status hidden></p>
   </div>
 
   <div class="legend">
-    <span><i class="dot target"></i>Cible</span>
-    <span><i class="dot partner"></i><span data-partner-label>Partenaire naturel</span></span>
+    <span class="pair"><i class="dot a"></i><span data-label-a>Cible</span></span>
+    <span class="pair"><i class="dot b"></i><span data-label-b>Partenaire</span></span>
     <span class="muted" data-caption>MDM2, régulateur oncogénique. Structure 1YCR.</span>
   </div>
 </figure>
 
 <script>
-  type Target = { pdb: string; name: string; partner: string; cls: string };
+  type Target = { pdb: string; name: string; cls: string };
 
   const root = document.querySelector<HTMLElement>('[data-viewer]');
   if (root) {
@@ -54,8 +54,12 @@ const targets = [
     const startBtn = root.querySelector<HTMLButtonElement>('[data-start]')!;
     const status = root.querySelector<HTMLElement>('[data-status]')!;
     const caption = root.querySelector<HTMLElement>('[data-caption]')!;
-    const partnerLabel = root.querySelector<HTMLElement>('[data-partner-label]')!;
+    const labelA = root.querySelector<HTMLElement>('[data-label-a]')!;
+    const labelB = root.querySelector<HTMLElement>('[data-label-b]')!;
     const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pdb]'));
+
+    const GREY = '#5E7A91';
+    const BLUE = '#7CC4FF';
 
     let viewer: any = null;
     let loading = false;
@@ -85,43 +89,6 @@ const targets = [
       });
     }
 
-    function paint() {
-      const $3Dmol = (window as any).$3Dmol;
-      const model = viewer.getModel();
-      const atoms = model.selectedAtoms({});
-      const chains: string[] = [];
-      atoms.forEach((a: any) => {
-        if (!chains.includes(a.chain)) chains.push(a.chain);
-      });
-      // La plus petite chaîne est le partenaire, les autres forment la cible.
-      const counts = chains
-        .map((c) => ({ c, n: model.selectedAtoms({ chain: c }).length }))
-        .sort((a, b) => b.n - a.n);
-      const cut = Math.max(1, counts.length - 1);
-      const targetChains = counts.slice(0, cut).map((x) => x.c);
-      const partnerChains = counts.slice(cut).map((x) => x.c);
-
-      viewer.setStyle({}, { cartoon: { color: '#5E7A91' } });
-      viewer.setStyle({ chain: partnerChains }, { cartoon: { color: '#7CC4FF' } });
-      viewer.zoomTo();
-      viewer.zoom(1.15);
-      viewer.render();
-      viewer.spin('y', 0.35);
-
-      // La surface est lourde, on ne la calcule que sur les structures modestes
-      // et seulement après le premier rendu.
-      if (atoms.length < 3500) {
-        setTimeout(() => {
-          try {
-            viewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.1, color: '#9FB6C7' }, { chain: targetChains });
-            viewer.render();
-          } catch {
-            /* la surface est un bonus, son échec ne casse rien */
-          }
-        }, 60);
-      }
-    }
-
     async function fetchStructure(pdb: string): Promise<string> {
       const sources = [
         `https://files.rcsb.org/download/${pdb}.pdb`,
@@ -140,6 +107,85 @@ const targets = [
       throw last ?? new Error('pdb');
     }
 
+    // Les enregistrements COMPND d'un fichier PDB donnent le nom de chaque
+    // molécule et les chaînes qui lui correspondent. On lit la légende là,
+    // plutôt que de la deviner.
+    function moleculesByChain(text: string): Map<string, string> {
+      const map = new Map<string, string>();
+      let current = '';
+      for (const line of text.split('\n')) {
+        if (!line.startsWith('COMPND')) {
+          if (line.startsWith('ATOM') || line.startsWith('HETATM')) break;
+          continue;
+        }
+        const body = line.slice(10).trim();
+        const mol = body.match(/^MOLECULE:\s*(.+?);?$/i);
+        if (mol) current = mol[1].trim();
+        const ch = body.match(/^CHAIN:\s*(.+?);?$/i);
+        if (ch && current) {
+          ch[1]
+            .split(',')
+            .map((c) => c.trim())
+            .filter(Boolean)
+            .forEach((c) => map.set(c, current));
+        }
+      }
+      return map;
+    }
+
+    const prettify = (s: string) => {
+      const clean = s.replace(/\s+/g, ' ').trim();
+      return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+    };
+
+    function paint(pdbText: string) {
+      const $3Dmol = (window as any).$3Dmol;
+      const model = viewer.getModel();
+      const atoms = model.selectedAtoms({});
+
+      const perChain = new Map<string, number>();
+      atoms.forEach((a: any) => perChain.set(a.chain, (perChain.get(a.chain) ?? 0) + 1));
+
+      const names = moleculesByChain(pdbText);
+      // Regroupement des chaînes par molécule, les plus grosses d'abord.
+      const groups = new Map<string, { chains: string[]; n: number }>();
+      perChain.forEach((n, chain) => {
+        const key = names.get(chain) ?? `Chaîne ${chain}`;
+        const g = groups.get(key) ?? { chains: [], n: 0 };
+        g.chains.push(chain);
+        g.n += n;
+        groups.set(key, g);
+      });
+      const ranked = [...groups.entries()].sort((a, b) => b[1].n - a[1].n);
+
+      viewer.setStyle({}, { cartoon: { color: GREY } });
+      if (ranked.length > 1) {
+        viewer.setStyle({ chain: ranked[1][1].chains }, { cartoon: { color: BLUE } });
+        labelA.textContent = prettify(ranked[0][0]);
+        labelB.textContent = prettify(ranked[1][0]);
+        labelB.parentElement!.hidden = false;
+      } else {
+        labelA.textContent = prettify(ranked[0][0]);
+        labelB.parentElement!.hidden = true;
+      }
+
+      viewer.zoomTo();
+      viewer.zoom(1.15);
+      viewer.render();
+      viewer.spin('y', 0.35);
+
+      if (atoms.length < 3500) {
+        setTimeout(() => {
+          try {
+            viewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.1, color: '#9FB6C7' }, { chain: ranked[0][1].chains });
+            viewer.render();
+          } catch {
+            /* la surface est un bonus, son échec ne casse rien */
+          }
+        }, 60);
+      }
+    }
+
     async function show(t: Target) {
       if (loading) return;
       loading = true;
@@ -147,7 +193,7 @@ const targets = [
       say(`Chargement de ${t.name}…`);
 
       if (!hasWebGL()) {
-        say("Ce navigateur n'active pas la 3D (WebGL). La structure " + t.pdb + " reste consultable sur rcsb.org.");
+        say(`Ce navigateur n'active pas la 3D (WebGL). La structure ${t.pdb} reste consultable sur rcsb.org.`);
         loading = false;
         return;
       }
@@ -158,14 +204,14 @@ const targets = [
         step = 'structure';
         const pdbText = await fetchStructure(t.pdb);
         step = 'rendu';
+        const $3Dmol = (window as any).$3Dmol;
         if (!viewer) {
-          viewer = $3DmolViewer();
+          viewer = $3Dmol.createViewer(canvas, { backgroundColor: '#070B10', antialias: true });
         }
         viewer.clear();
         viewer.addModel(pdbText, 'pdb');
-        paint();
+        paint(pdbText);
         caption.textContent = `${t.name}, ${t.cls.toLowerCase()}. Structure ${t.pdb}.`;
-        partnerLabel.textContent = t.partner.charAt(0).toUpperCase() + t.partner.slice(1);
         say('');
         canvas.classList.add('ready');
       } catch (e) {
@@ -175,7 +221,7 @@ const targets = [
             : step === 'structure'
               ? `La structure ${t.pdb} n'a pas pu être téléchargée depuis la Protein Data Bank.`
               : `La structure ${t.pdb} a bien été téléchargée, mais son affichage a échoué.`;
-        say(msg + ' Réessaie dans un moment.');
+        say(`${msg} Réessaie dans un moment.`);
         startBtn.hidden = false;
         console.error('[visualiseur]', step, e);
       } finally {
@@ -183,19 +229,13 @@ const targets = [
       }
     }
 
-    function $3DmolViewer() {
-      const $3Dmol = (window as any).$3Dmol;
-      return $3Dmol.createViewer(canvas, { backgroundColor: '#070B10', antialias: true });
-    }
-
     const read = (b: HTMLButtonElement): Target => ({
       pdb: b.dataset.pdb!,
       name: b.dataset.name!,
-      partner: b.dataset.partner!,
       cls: b.dataset.cls!,
     });
 
-    // La rotation automatique s'arrête dès que le visiteur manipule la structure.
+    // La rotation s'arrête dès que le visiteur manipule la structure.
     canvas.addEventListener('pointerdown', () => viewer && viewer.spin(false));
 
     startBtn.addEventListener('click', () => show(read(buttons[0])));
@@ -225,9 +265,8 @@ const targets = [
   .switcher button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 
   .stage { position: relative; background: var(--term); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .canvas { position: relative; height: 420px; }
+  .canvas { position: relative; height: 440px; }
   .canvas.ready { cursor: grab; }
-  .canvas :global(canvas) { border-radius: 0; }
 
   .start {
     position: absolute; inset: 0; width: 100%; border: 0; background: transparent;
@@ -242,18 +281,22 @@ const targets = [
   .start:hover .play { transform: scale(1.08); }
 
   .status {
-    position: absolute; inset: 0; display: grid; place-items: center;
+    position: absolute; inset: 0; margin: 0; display: grid; place-items: center;
     font: 14px var(--font-mono); color: var(--muted); pointer-events: none; text-align: center; padding: 20px;
   }
+
+  /* Sans cette règle, le display de .start et .status l'emporterait sur
+     l'attribut hidden et l'habillage resterait affiché par-dessus la 3D. */
+  .start[hidden], .status[hidden], .pair[hidden] { display: none; }
 
   .legend {
     display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
     padding: 16px 24px; font-size: 13px; color: var(--text-soft);
   }
-  .legend span { display: flex; align-items: center; gap: 8px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; }
-  .dot.target { background: #5E7A91; }
-  .dot.partner { background: var(--accent); }
+  .pair { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .dot.a { background: #5E7A91; }
+  .dot.b { background: var(--accent); }
 
   @media (max-width: 640px) {
     .canvas { height: 320px; }

@@ -35,14 +35,14 @@ const d = project.data;
         {d.links.map((l, i) => <a href={l.url} class:list={['btn', { 'btn-primary': i === 0 }]}>{l.label} →</a>)}
       </div>
     )}
+    <div class="prose">
+      <Content />
+    </div>
     {d.viewer && (
       <div class="viewer-slot">
         <ProteinViewer />
       </div>
     )}
-    <div class="prose">
-      <Content />
-    </div>
   </article>
 </Base>
 
@@ -58,7 +58,7 @@ const d = project.data;
   .metrics dd { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .viewer-slot { margin-top: 48px; }
+  .viewer-slot { margin-top: 56px; }
   .prose { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border); font-size: 17px; line-height: 1.75; color: var(--text-soft); }
   .prose :global(h2) { font-size: 26px; color: var(--text); margin: 40px 0 12px; }
   .prose :global(h2:first-child) { margin-top: 0; }
