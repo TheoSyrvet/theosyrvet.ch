@@ -1,8 +1,9 @@
 ---
 title: Ce portfolio
 summary: Conçu de A à Z avec Astro, publié sur GitHub Pages et déployé automatiquement à chaque modification.
-tag: Web
-context: "2026"
+domain: Web
+org: Projet personnel
+year: "2026"
 categories: [sys]
 stack: [Astro, GitHub Actions, CSS]
 status: en-cours

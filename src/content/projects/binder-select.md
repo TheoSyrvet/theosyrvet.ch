@@ -1,8 +1,9 @@
 ---
 title: Outil de sélection de binders de novo
 summary: Un outil in silico qui aide à choisir les meilleurs candidats parmi des milliers de designs, en cours de valorisation avec l'UNIGE.
-tag: En cours
-context: Depuis 2026
+domain: Bioinformatique
+org: UNIGE
+year: "depuis 2026"
 categories: [bio]
 stack: [Python, PyRosetta, HPC]
 status: en-cours

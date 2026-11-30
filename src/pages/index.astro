@@ -9,14 +9,17 @@ const now = [
   {
     title: 'Outil de sélection de binders',
     text: "Transformer l'outil in silico issu de mon mémoire en un logiciel utilisable, en vue d'une demande de bourse InnoGAP à l'UNIGE.",
+    href: '/projets/binder-select/',
   },
   {
     title: 'Publication du benchmark',
     text: 'Révision du manuscrit de mémoire pour en faire un article scientifique, avec mes superviseurs.',
+    href: '/projets/pace-benchmark/',
   },
   {
     title: 'Ce site',
     text: 'Conçu de A à Z avec Astro et publié automatiquement depuis GitHub.',
+    href: '/projets/portfolio/',
   },
 ];
 
@@ -68,11 +71,12 @@ const email = 'theo.syrvet911@gmail.com';
     <h2 class="section-title">Ce sur quoi je travaille</h2>
     <div class="now-grid">
       {now.map((n) => (
-        <div class="card now reveal">
+        <a href={n.href} class="card now reveal">
           <span class="live">En cours</span>
           <h3>{n.title}</h3>
-          <p class="soft">{n.text}</p>
-        </div>
+          <p class="soft grow">{n.text}</p>
+          <span class="more">En savoir plus →</span>
+        </a>
       ))}
     </div>
   </section>
@@ -158,7 +162,10 @@ const email = 'theo.syrvet911@gmail.com';
 <style>
   .now-section { padding-top: 24px; }
   .now-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-  .now { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+  .now { padding: 26px; display: flex; flex-direction: column; gap: 12px; transition: transform .25s, border-color .25s; }
+  .now:hover { color: inherit; transform: translateY(-4px); border-color: var(--accent); }
+  .now .grow { flex-grow: 1; }
+  .now .more { font: 500 14px var(--font-body); color: var(--accent); }
   .now h3 { font-size: 20px; font-weight: 700; }
   .now p { margin: 0; font-size: 15px; }
   .live { font: 500 12px var(--font-mono); color: var(--accent-2); text-transform: uppercase; }

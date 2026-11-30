@@ -1,7 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 
-const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+// Les projets en cours sont présentés plus haut, dans la section « Ce sur quoi je travaille ».
+const all = (await getCollection('projects'))
+  .filter((p) => p.data.status !== 'en-cours')
+  .sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((p) => p.data.featured);
 const others = all.filter((p) => !p.data.featured);
 
@@ -33,8 +36,8 @@ const filters = [
     <article class="card featured reveal" data-cats={p.data.categories.join(' ')}>
       <div class="featured-main">
         <div class="meta">
-          <span class="tag">{p.data.tag}</span>
-          <span class="muted">{p.data.context}</span>
+          <span class="tag">{p.data.domain}</span>
+          <span class="muted">{p.data.org}{p.data.year && `, ${p.data.year}`}</span>
         </div>
         <h3>{p.data.title}</h3>
         <p class="soft">{p.data.summary}</p>
@@ -70,8 +73,8 @@ const filters = [
     {others.map((p) => (
       <a href={`/projets/${p.id}/`} class="card project reveal" data-cats={p.data.categories.join(' ')}>
         <div class="meta">
-          <span class="tag">{p.data.status === 'en-cours' ? 'En cours' : p.data.tag}</span>
-          <span class="muted">{p.data.context}</span>
+          <span class="tag">{p.data.domain}</span>
+          <span class="muted">{p.data.org}{p.data.year && `, ${p.data.year}`}</span>
         </div>
         <h3>{p.data.title}</h3>
         <p class="soft grow">{p.data.summary}</p>
@@ -109,7 +112,8 @@ const filters = [
   .filters button:hover { border-color: var(--accent); color: var(--text); }
   .filters button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--ink); font-weight: 600; }
 
-  .meta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; font-size: 13px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; align-items: baseline; font-size: 13px; }
+  .meta .muted { text-align: right; }
   .tag { font: 500 12px var(--font-mono); color: var(--accent); text-transform: uppercase; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 

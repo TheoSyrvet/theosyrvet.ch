@@ -1,8 +1,9 @@
 ---
 title: Une plateforme de vélos électriques partagés pour la Ville de Genève
 summary: Conception de l'architecture et des spécifications d'un système d'information municipal, avec des services aux intérêts divergents.
-tag: Systèmes d'information
-context: Projet universitaire, 2025
+domain: Systèmes
+org: UNIGE
+year: "2025"
 categories: [sys]
 stack: [Agile Scrum, Architecture, Recueil des besoins]
 order: 5

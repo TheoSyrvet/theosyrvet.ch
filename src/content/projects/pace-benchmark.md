@@ -2,8 +2,9 @@
 title: PACE, un benchmark des outils de conception de binders protéiques
 summary: Cinq méthodes d'IA générative évaluées sur les mêmes vingt cibles, avec un juge indépendant, pour répondre à une question que la littérature laissait ouverte.
 highlight: Résultat principal, les scores internes des méthodes sont trompeurs. RFantibody se juge excellent sur sa propre échelle mais arrive dernier, et rien ne laissait deviner la domination de BoltzGen.
-tag: Projet phare
-context: Mémoire de master, UNIGE, 2026
+domain: Bioinformatique
+org: Mémoire de master, UNIGE
+year: "2026"
 categories: [bio, sys]
 stack: [SLURM, RFdiffusion, BindCraft, BoltzGen, PyRosetta, GROMACS, OpenFold3]
 featured: true

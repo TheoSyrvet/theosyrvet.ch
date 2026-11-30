@@ -1,8 +1,9 @@
 ---
 title: Un shell Unix écrit en C
 summary: Un interpréteur de commandes écrit de zéro dans le cadre des cours de systèmes, pour comprendre comment Unix lance et gère les programmes.
-tag: Systèmes
-context: UNIGE
+domain: Systèmes
+org: UNIGE
+year: "2024 à 2026"
 categories: [sys]
 stack: [C, Unix, POSIX]
 order: 7

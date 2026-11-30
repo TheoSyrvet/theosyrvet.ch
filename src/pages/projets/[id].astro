@@ -16,8 +16,8 @@ const d = project.data;
   <article class="container page">
     <a href="/#projets" class="back">← Tous les projets</a>
     <div class="meta">
-      <span class="tag">{d.status === 'en-cours' ? 'En cours' : d.tag}</span>
-      <span class="muted">{d.context}</span>
+      <span class="tag">{d.domain}</span>
+      <span class="muted">{d.org}{d.year && `, ${d.year}`}</span>
     </div>
     <h1>{d.title}</h1>
     <p class="lead soft">{d.summary}</p>

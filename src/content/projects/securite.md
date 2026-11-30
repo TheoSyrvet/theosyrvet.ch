@@ -1,8 +1,9 @@
 ---
 title: Hacking éthique et gestion des risques
 summary: Deux modules universitaires de sécurité et un entraînement régulier sur TryHackMe, avec nmap et Wireshark.
-tag: Sécurité
-context: UNIGE et TryHackMe
+domain: Sécurité
+org: UNIGE et TryHackMe
+year: "2024 à 2026"
 categories: [sec]
 stack: [nmap, Wireshark, Cryptographie]
 order: 9
