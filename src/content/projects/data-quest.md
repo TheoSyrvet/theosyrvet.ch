@@ -26,13 +26,15 @@ La conclusion était donc claire. Il ne fallait pas produire une énième sensib
 
 ## La réponse, un jeu
 
-Privacy Quest emprunte son vocabulaire à Candy Crush et à Super Mario. Un personnage progresse sur une carte de niveaux, gagne des pièces, débloque des succès et dépense ses points dans une boutique.
+Data Quest emprunte son vocabulaire à Candy Crush et à Super Mario. Un personnage progresse sur une carte de niveaux, gagne des pièces, débloque des succès et dépense ses points dans une boutique.
 
 Les niveaux alternent deux formes. Un quiz, cinq questions sur la LPD suisse et le RGPD, avec quatre bonnes réponses exigées pour valider. Ou une action concrète, une mission à réaliser pour de vrai dans une autre application, comme sécuriser son compte Instagram en suivant une liste de vérification.
 
 Cette alternance est le cœur du concept. On apprend une notion, puis on l'applique immédiatement sur son propre téléphone.
 
 ![Trois écrans du prototype papier, la carte des niveaux, un quiz et une mission Instagram](/data-quest-papier.jpg)
+
+L'application a été renommée en cours de route, ce qui explique l'ancien titre encore visible sur les premières maquettes.
 
 Deux personas ont guidé ces choix, nés de la recherche utilisateur. Lina, vingt ans, hyper-connectée mais déconnectée des risques, qui clique sur Accepter pour que la notification disparaisse. Et Yassine, vingt-trois ans, curieux mais paralysé par la technique, pour qui les menus de Google sont un labyrinthe.
 
