@@ -65,6 +65,15 @@ const targets = [
       status.hidden = !msg;
     };
 
+    function hasWebGL(): boolean {
+      try {
+        const c = document.createElement('canvas');
+        return !!(c.getContext('webgl2') || c.getContext('webgl'));
+      } catch {
+        return false;
+      }
+    }
+
     function loadScript(): Promise<void> {
       if ((window as any).$3Dmol) return Promise.resolve();
       return new Promise((resolve, reject) => {
@@ -134,26 +143,49 @@ const targets = [
     async function show(t: Target) {
       if (loading) return;
       loading = true;
+      startBtn.hidden = true;
       say(`Chargement de ${t.name}…`);
+
+      if (!hasWebGL()) {
+        say("Ce navigateur n'active pas la 3D (WebGL). La structure " + t.pdb + " reste consultable sur rcsb.org.");
+        loading = false;
+        return;
+      }
+
+      let step = 'script';
       try {
         await loadScript();
-        const $3Dmol = (window as any).$3Dmol;
+        step = 'structure';
+        const pdbText = await fetchStructure(t.pdb);
+        step = 'rendu';
         if (!viewer) {
-          viewer = $3Dmol.createViewer(canvas, { backgroundColor: '#070B10', antialias: true });
+          viewer = $3DmolViewer();
         }
         viewer.clear();
-        viewer.addModel(await fetchStructure(t.pdb), 'pdb');
+        viewer.addModel(pdbText, 'pdb');
         paint();
         caption.textContent = `${t.name}, ${t.cls.toLowerCase()}. Structure ${t.pdb}.`;
         partnerLabel.textContent = t.partner.charAt(0).toUpperCase() + t.partner.slice(1);
         say('');
-        startBtn.hidden = true;
         canvas.classList.add('ready');
-      } catch {
-        say('La structure n\'a pas pu être chargée. Réessaie dans un moment, ou consulte la fiche ' + t.pdb + ' sur rcsb.org.');
+      } catch (e) {
+        const msg =
+          step === 'script'
+            ? "Le moteur 3D n'a pas pu être chargé."
+            : step === 'structure'
+              ? `La structure ${t.pdb} n'a pas pu être téléchargée depuis la Protein Data Bank.`
+              : `La structure ${t.pdb} a bien été téléchargée, mais son affichage a échoué.`;
+        say(msg + ' Réessaie dans un moment.');
+        startBtn.hidden = false;
+        console.error('[visualiseur]', step, e);
       } finally {
         loading = false;
       }
+    }
+
+    function $3DmolViewer() {
+      const $3Dmol = (window as any).$3Dmol;
+      return $3Dmol.createViewer(canvas, { backgroundColor: '#070B10', antialias: true });
     }
 
     const read = (b: HTMLButtonElement): Target => ({
