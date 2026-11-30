@@ -133,9 +133,23 @@ const targets = [
       return map;
     }
 
-    const prettify = (s: string) => {
-      const clean = s.replace(/\s+/g, ' ').trim();
-      return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+    // Les noms du fichier PDB sont tout en capitales. On repasse les mots
+    // ordinaires en minuscules, mais on garde les sigles tels quels.
+    const prettify = (raw: string) => {
+      const words = raw
+        .replace(/\s+/g, ' ')
+        .trim()
+        .split(' ')
+        .map((w) => {
+          const small = ['AND', 'THE', 'FOR', 'OF', 'TO', 'IN', 'ON', 'AT', 'BY', 'A', 'AN'];
+          const keep =
+            /\d/.test(w) ||
+            /^[A-Z](-[A-Z])+$/.test(w) ||
+            (/^[A-Z]+$/.test(w) && w.length <= 3 && !small.includes(w));
+          return keep ? w : w.toLowerCase();
+        });
+      const out = words.join(' ');
+      return out.charAt(0).toUpperCase() + out.slice(1);
     };
 
     function paint(pdbText: string) {
