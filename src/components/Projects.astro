@@ -79,6 +79,7 @@ const filters = [
         <h3>{p.data.title}</h3>
         <p class="soft grow">{p.data.summary}</p>
         <div class="chips">{p.data.stack.map((s) => <span class="chip">{s}</span>)}</div>
+        <span class="more">En savoir plus →</span>
       </a>
     ))}
   </div>
@@ -148,6 +149,7 @@ const filters = [
   .project:hover { color: inherit; transform: translateY(-4px); border-color: var(--accent); }
   .project h3 { font-size: 22px; line-height: 1.25; font-weight: 700; }
   .project p { margin: 0; font-size: 15px; }
+  .project .more { font: 500 14px var(--font-body); color: var(--accent); }
   .grow { flex-grow: 1; }
 
   @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
